@@ -3,7 +3,7 @@
     "framework": null,
     "buildCommand": "composer install --no-dev --optimize-autoloader && npm run build",
     "env": {
-        "APP_DEBUG": "true",
+        "APP_DEBUG": "false",
         "APP_ENV": "production",
         "VIEW_COMPILED_PATH": "/tmp/views"
     },
