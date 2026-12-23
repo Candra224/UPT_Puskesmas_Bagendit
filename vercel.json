@@ -1,7 +1,7 @@
 {
     "$schema": "https://openapi.vercel.sh/vercel.json",
     "framework": null,
-    "buildCommand": "curl -sS https://getcomposer.org/download/latest-stable/composer.phar -o composer.phar && php composer.phar install --no-dev --optimize-autoloader && npm run build",
+    "buildCommand": "npm run build",
     "env": {
         "APP_DEBUG": "false",
         "APP_ENV": "production",
