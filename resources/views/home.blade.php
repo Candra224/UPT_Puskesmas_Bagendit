@@ -80,14 +80,34 @@
         <div class="service-slider" data-service-slider role="region" aria-roledescription="carousel" aria-label="Layanan Puskesmas Bagendit">
             <div class="cards" data-service-track role="group" aria-label="Daftar layanan" tabindex="0">
                 @foreach ($pkm['layanan'] as $i => $l)
-                    <article class="card" role="group" aria-roledescription="slide" aria-label="Layanan {{ $i + 1 }} dari {{ count($pkm['layanan']) }}: {{ $l['judul'] }}">
-                        <div class="card-top">
-                            <span class="ico"><x-icon :name="$l['icon']" :size="22" /></span>
-                            <span class="num">{{ sprintf('%02d', $i + 1) }}</span>
-                        </div>
-                        <h3>{{ $l['judul'] }}</h3>
-                        <p>{{ $l['isi'] }}</p>
-                        <span class="go"><x-icon name="arrow" :size="14" /></span>
+                    <article @class([
+                        'card',
+                        'service-card',
+                        'dental-card' => ($l['variant'] ?? null) === 'dental',
+                    ]) role="group" aria-roledescription="slide" aria-label="Layanan {{ $i + 1 }} dari {{ count($pkm['layanan']) }}: {{ $l['judul'] }}">
+                        @if (($l['variant'] ?? null) === 'dental')
+                        <x-service-visual name="tooth" variant="dental" label="POLI GIGI" />
+                        <div class="service-body dental-body">
+                            <span class="service-label">Konsultasi &amp; Tindakan Gigi</span>
+                                <h3>{{ $l['judul'] }}</h3>
+                                <p>{{ $l['isi'] }}</p>
+                                <div class="service-footer">
+                                    <span>Informasi layanan</span>
+                                    <span class="go"><x-icon name="arrow" :size="15" /></span>
+                                </div>
+                            </div>
+                        @else
+                            <x-service-visual :name="$l['icon']" :variant="$l['variant'] ?? 'general'" :label="$l['visual_label'] ?? 'Layanan'" />
+                            <div class="service-body">
+                                <span class="service-label">Layanan Puskesmas</span>
+                                <h3>{{ $l['judul'] }}</h3>
+                                <p>{{ $l['isi'] }}</p>
+                                <div class="service-footer">
+                                    <span>Informasi layanan</span>
+                                    <span class="go"><x-icon name="arrow" :size="15" /></span>
+                                </div>
+                            </div>
+                        @endif
                     </article>
                 @endforeach
             </div>
@@ -104,6 +124,103 @@
                 </button>
             </div>
         </div>
+    </div>
+</section>
+
+{{-- Galeri --}}
+<section id="galeri" class="section gallery-section">
+    <div class="wrap">
+        <div class="head gallery-head">
+            <div>
+                <span class="eyebrow">Galeri kami</span>
+                <h2>Kenali wajah <em>Puskesmas Bagendit.</em></h2>
+            </div>
+            <p>Dokumentasi fasilitas dan lingkungan layanan UPT Puskesmas Bagendit.</p>
+        </div>
+        <div class="gallery-grid">
+            @for ($i = 1; $i <= 9; $i++)
+                <figure @class(['gallery-item', 'gallery-item-' . $i, 'gallery-item-extra' => $i > 3]) @if ($i > 3) hidden @endif>
+                    <img src="{{ asset('images/puskesmas-bagendit.png') }}" alt="Dokumentasi Puskesmas Bagendit {{ $i }}" loading="lazy">
+                    <figcaption>
+                        <span>Dokumentasi {{ sprintf('%02d', $i) }}</span>
+                        <strong>Puskesmas Bagendit</strong>
+                    </figcaption>
+                </figure>
+            @endfor
+        </div>
+        <div class="gallery-actions">
+            <button class="btn btn-primary gallery-toggle" type="button" data-gallery-toggle aria-expanded="false">
+                Selengkapnya
+                <x-icon name="arrow" :size="16" />
+            </button>
+        </div>
+    </div>
+</section>
+
+{{-- Berita --}}
+<section id="berita" class="section news-section">
+    <div class="wrap">
+        <div class="head news-head">
+            <div>
+                <span class="eyebrow coral">Berita terbaru</span>
+                <h2>Informasi dan <em>kegiatan terkini.</em></h2>
+            </div>
+            <p>Temukan informasi terbaru tentang kegiatan, layanan, dan edukasi kesehatan.</p>
+        </div>
+        <div class="news-grid">
+            @foreach ($pkm['berita'] as $i => $berita)
+                <article class="news-card">
+                    <div class="news-media">
+                        <img src="{{ asset('images/' . $berita['gambar']) }}" alt="{{ $berita['judul'] }}" loading="lazy">
+                        <span class="news-category">{{ $berita['kategori'] }}</span>
+                    </div>
+                    <div class="news-body">
+                        <time datetime="{{ $berita['tanggal_iso'] }}">{{ $berita['tanggal'] }}</time>
+                        <h3>{{ $berita['judul'] }}</h3>
+                        <p>{{ $berita['ringkasan'] }}</p>
+                        <a href="#kontak" class="news-link">
+                            Baca selengkapnya
+                            <x-icon name="arrow" :size="15" />
+                        </a>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+{{-- Informasi Publik --}}
+<section id="informasi-publik" class="section public-info-section">
+    <div class="wrap public-info-grid">
+        <article class="public-info-panel">
+            <h2>Pengumuman</h2>
+            <div class="public-info-content announcement-list">
+                <a href="#kontak">ALUR PENGADUAN MASYARAKAT</a>
+                <a href="#kontak" class="is-active">Sekretariat Puskesmas Bagendit</a>
+                <a href="#kontak">Alur Pelayanan ILP</a>
+                <a href="#kontak">KODE ETIK PUSKESMAS BAGENDIT</a>
+                <a href="#kontak">MAKLUMAT PELAYANAN</a>
+                <a href="#kontak">Standar Pelayanan UPT Puskesmas Bagendit</a>
+                <a href="#kontak">Perubahan Retribusi Besaran Tarif Pelayanan Kesehatan Di Puskesmas</a>
+                <a href="#kontak">Berdasarkan Peraturan Daerah Kabupaten Garut No. 1 Tahun 2024</a>
+            </div>
+        </article>
+        <article class="public-info-panel" aria-label="Agenda">
+            <h2>Agenda</h2>
+            <div class="public-info-content public-info-empty">
+                <span class="public-info-empty-icon"><x-icon name="clock" :size="26" /></span>
+                <strong>Belum ada agenda</strong>
+                <p>Informasi kegiatan dan jadwal akan ditampilkan di sini.</p>
+            </div>
+        </article>
+        <article class="public-info-panel" aria-label="Government Public Relation">
+            <h2>Government Public Relation</h2>
+            <div class="public-info-content public-info-empty">
+                <span class="public-info-empty-icon"><x-icon name="users" :size="26" /></span>
+                <strong>Belum ada informasi</strong>
+                <p>Informasi hubungan masyarakat akan tersedia segera.</p>
+            </div>
+        </article>
     </div>
 </section>
 

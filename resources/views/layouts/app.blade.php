@@ -40,6 +40,7 @@
                     </div>
                 </div>
                 <a href="#informasi">Inovasi</a>
+                <a href="#berita">Berita</a>
                 <div class="nav-dropdown" data-open="false">
                     <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="menu-ppid">PPID</button>
                     <div class="dropdown-menu" id="menu-ppid">
@@ -78,12 +79,39 @@
 
     <footer class="footer">
         <div class="wrap">
-            <a href="{{ route('home') }}" class="brand">
-                <img class="logo" src="{{ asset('images/logo-puskesmas-bagendit.png') }}" alt="">
-                <span>UPT Puskesmas<small>Bagendit</small></span>
-            </a>
-            <span>Merawat kesehatan, menguatkan kebersamaan.</span>
-            <span>&copy; {{ date('Y') }} {{ $pkm['nama'] }}</span>
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="{{ route('home') }}" class="footer-title">{{ $pkm['nama'] }}</a>
+                    <p>Pelayanan kesehatan yang ramah dan terpercaya untuk masyarakat Bagendit.</p>
+                    <div class="footer-map">
+                        <iframe
+                            src="https://www.google.com/maps?q=-7.1581238,107.9509103&z=18&output=embed"
+                            title="Lokasi {{ $pkm['nama'] }}"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen
+                        ></iframe>
+                    </div>
+                </div>
+                <div class="footer-navigation">
+                    <h2>Navigasi</h2>
+                    <a href="{{ route('home') }}">Beranda</a>
+                    <a href="#profil">Tentang</a>
+                    <a href="#layanan">Layanan</a>
+                    <a href="#galeri">Galeri</a>
+                    <a href="#kontak">Kontak</a>
+                </div>
+                <div class="footer-contact">
+                    <h2>Kontak</h2>
+                    <p>{{ $pkm['alamat'] }}</p>
+                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $pkm['telepon']) }}">{{ $pkm['telepon'] }}</a>
+                    <a href="mailto:{{ $pkm['email'] }}">{{ $pkm['email'] }}</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; {{ date('Y') }} {{ $pkm['nama'] }}</span>
+                <span>Merawat kesehatan, menguatkan kebersamaan.</span>
+            </div>
         </div>
     </footer>
 </body>

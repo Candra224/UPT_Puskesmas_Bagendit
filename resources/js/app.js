@@ -180,3 +180,17 @@ document.querySelectorAll('[data-service-slider]').forEach((slider) => {
     window.addEventListener('resize', updateActivePage);
     updateActivePage();
 });
+
+const galleryToggle = document.querySelector('[data-gallery-toggle]');
+const galleryExtras = [...document.querySelectorAll('.gallery-item-extra')];
+
+galleryToggle?.addEventListener('click', () => {
+    const shouldExpand = galleryToggle.getAttribute('aria-expanded') !== 'true';
+
+    galleryExtras.forEach((item) => {
+        item.hidden = !shouldExpand;
+    });
+
+    galleryToggle.setAttribute('aria-expanded', String(shouldExpand));
+    galleryToggle.firstChild.textContent = shouldExpand ? 'Tampilkan lebih sedikit ' : 'Selengkapnya ';
+});
